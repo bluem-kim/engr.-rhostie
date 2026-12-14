@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const experiences = [
   {
@@ -6,7 +6,21 @@ const experiences = [
     role: "Retail Construction & Operations Supervisor",
     company: "Millennial Zeal Technology Corporation",
     description:
-      "Leads nationwide construction and operations for OPPO retail stores, directing four staff and managing six vendors across kiosks, shop-in-shops, boutiques, renovations, and repairs.",
+      "Handled 100+ nationwide OPPO construction and fit-out projects, including 30+ retail store concepts, standard retail outlets, exhibition spaces, and kiosks.",
+    photos: [
+      "/oppo-project-1.png",
+      "/oppo-project-2.png",
+      "/oppo-project-3.png",
+      "/oppo-project-4.png",
+      "/oppo-project-5.png",
+    ],
+  },
+  {
+    period: "AUG 11, 2021 — PRESENT",
+    role: "Financial Advisor",
+    company: "Sun Life of Canada (Philippines), Inc.",
+    description:
+      "As a Part-Time Financial Advisor at Sun Life Philippines, I provide personalized financial planning solutions focused on life insurance, health protection, and wealth accumulation. Despite balancing this role with a full-time career, I have consistently achieved strong sales performance and earned multiple recognitions, including Multi-Medallion and Gold Medallion Awards. I have built and managed a portfolio of 150+ clients while developing long-term relationships and helping individuals and families secure their financial future.",
   },
   {
     period: "2020 — 2023",
@@ -44,6 +58,78 @@ const pages = [
   { id: "achievements", label: "Achievements", href: "/achievements.html" },
 ];
 
+const employeePhotos = [
+  {
+    src: "/achievement-award.png",
+    alt: "Best Employee of the Year award",
+  },
+  {
+    src: "/achievement-stage.png",
+    alt: "Employee award presentation",
+  },
+  {
+    src: "/achievement-team.png",
+    alt: "Employee award celebration",
+  },
+];
+
+const thesisPhotos = [
+  {
+    src: "/thesis-award-1.png",
+    alt: "Civil engineering thesis award group",
+  },
+  {
+    src: "/thesis-award-2.png",
+    alt: "Thesis award recipient wearing her medal",
+  },
+  {
+    src: "/thesis-award-3.png",
+    alt: "Thesis award recipient celebrating with her medal",
+  },
+];
+
+const thesisProjectPhotos = [
+  {
+    src: "/thesis-project-1.png",
+    alt: "Elevated urban farm architectural model, overhead view",
+  },
+  {
+    src: "/thesis-project-2.png",
+    alt: "Elevated urban farm model showing planted beds and walkways",
+  },
+  {
+    src: "/thesis-project-3.png",
+    alt: "Elevated urban farm model showing garden paths and planting areas",
+  },
+  {
+    src: "/thesis-project-4.png",
+    alt: "Elevated urban farm architectural model, full view",
+  },
+];
+
+const sunLifeAchievements = [
+  {
+    title: "Top 1 Rookie",
+    description: "2021 · Bathala Sales Team",
+    photo: "/sunlife-top-rookie.png",
+    alt: "Sun Life 2021 Top Rookies recognition featuring Ma. Rhostie-Anne Labi-labi",
+    href: "https://www.facebook.com/photo.php?fbid=10208972282380610&set=a.2547912873460&type=3",
+  },
+  {
+    title: "Multi-awarded Insurance Agent",
+    description: "Recognized for multi-medallion sales achievements.",
+    photo: "/sunlife-multi-awarded.png",
+    alt: "Ma. Rhostie-Anne Labi-labi holding her Sun Life medallion award",
+    href: "https://www.facebook.com/story.php?story_fbid=23868050659487656&id=100001281674070",
+  },
+];
+
+const thesisPosts = [
+  "https://www.facebook.com/story.php?story_fbid=2110889392326190&id=100002154483093",
+  "https://www.facebook.com/100071159719200/posts/2137685412988675/",
+  "https://www.facebook.com/story.php?story_fbid=2519362658116432&id=100001281674070",
+];
+
 function ArrowIcon() {
   return (
     <svg aria-hidden="true" className="arrow-icon" viewBox="0 0 20 20">
@@ -59,40 +145,24 @@ function SectionLabel({ children }) {
 }
 
 function Header({ activePage }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <header className="site-header">
-      <a aria-label="Go to home page" className="home-logo" href="/">
+      <a
+        aria-label="Go to Engr. Rhostie Labi-labi home page"
+        className="home-logo"
+        href="/"
+      >
         R
       </a>
-      <button
-        aria-controls="site-menu"
-        aria-expanded={menuOpen}
-        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-        className={`menu-toggle${menuOpen ? " is-open" : ""}`}
-        onClick={() => setMenuOpen(!menuOpen)}
-        type="button"
-      >
-        <span />
-        <span />
-      </button>
-      <nav
-        aria-label="Main navigation"
-        aria-hidden={!menuOpen}
-        className={`main-nav${menuOpen ? " is-open" : ""}`}
-        id="site-menu"
-      >
+      <nav aria-label="Main navigation" className="main-nav">
         {pages.map((page) => (
           <a
             aria-current={page.id === activePage ? "page" : undefined}
             className={page.id === activePage ? "active" : ""}
             href={page.href}
             key={page.id}
-            onClick={() => setMenuOpen(false)}
           >
             {page.label}
-            <ArrowIcon />
           </a>
         ))}
       </nav>
@@ -109,31 +179,30 @@ function HomePage() {
           <img
             alt="Ma. Rhostie-Anne Labi-labi"
             className="hero-portrait"
-            src="/portrait-cutout.png"
+            src="/hero-portrait.png"
           />
           <div className="hero-copy">
             <p className="hero-kicker">LICENSED CIVIL ENGINEER</p>
             <h1 id="hero-title">
-              <span>Be</span>
-              <strong>Rhostified</strong>
+              <span>ENGR. RHOSTIE</span>
+              <span className="hero-surname">LABI-LABI</span>
             </h1>
-            <p className="hero-name">Ma. Rhostie-Anne Labi-labi</p>
-            <p className="hero-specialty">
-              DESIGN <i>/</i> CONSTRUCTION <i>/</i> OPERATIONS
-            </p>
             <div className="hero-bottom">
-              <p>
-                Nationwide retail construction and operations, with a
-                background in telecom civil works.
+              <p className="hero-intro">
+                Licensed Civil Engineer with 6 years of experience in design,
+                construction, and retail operations.
               </p>
-              <a className="text-link" href="/achievements.html">
-                View achievements
+              <a className="hero-cta" href="/achievements.html">
+                View My Work
               </a>
+              <p className="hero-specialties">
+                Nationwide projects · Retail leadership · Recognition
+              </p>
             </div>
           </div>
         </section>
       </main>
-      <section aria-labelledby="explore-title" className="home-explore">
+      <section aria-labelledby="explore-title" className="home-explore" id="work">
         <div className="explore-heading">
           <div>
             <p className="explore-eyebrow">PORTFOLIO</p>
@@ -156,15 +225,12 @@ function HomePage() {
             <p>Education, licensure, and contact details.</p>
           </a>
           <a className="home-card" href="/skills-experience.html">
-            <div className="home-card-art blueprint-art">
-              <svg aria-hidden="true" viewBox="0 0 600 340">
-                <path d="M75 274V113h129v161m0-118h104v118m0-176h139v176M49 274h488M102 143h22m-22 35h22m-22 35h22m105-57h34m-34 40h34m81-112h36m-36 37h36m-36 37h36" />
-                <path d="M60 99h160m82-23h170M88 289h393" />
-                <circle cx="204" cy="113" r="5" />
-                <circle cx="308" cy="157" r="5" />
-                <circle cx="447" cy="99" r="5" />
-              </svg>
-              <span className="blueprint-caption">DESIGN / BUILD / OPERATE</span>
+            <div className="home-card-art">
+              <img
+                alt="OPPO retail store construction and fit-out"
+                className="home-card-photo"
+                src="/oppo-project-3.png"
+              />
             </div>
             <div className="home-card-title">
               <h3>Skills & experience</h3>
@@ -196,7 +262,7 @@ function PersonalPage() {
       <Header activePage="personal" />
       <main className="subpage personal-page">
         <div className="page-heading">
-          <SectionLabel>PERSONAL DETAILS</SectionLabel>
+          <SectionLabel>ABOUT ME</SectionLabel>
           <h1>Professional profile.</h1>
           <p>
             A licensed civil engineer with experience in design, construction,
@@ -213,11 +279,12 @@ function PersonalPage() {
             <p className="personal-name">MA. RHOSTIE-ANNE LABI-LABI</p>
             <h2>Licensed Civil Engineer</h2>
             <p className="personal-summary">
-              Delivered nationwide telecom civil works for PLDT and Globe,
-              handling site design and subcontractor management. Currently
-              leads OPPO retail construction and operations nationwide,
-              ensuring projects are delivered on schedule, within budget, and
-              to brand standards.
+              Licensed Civil Engineer with 6 years of experience in design,
+              construction, and retail operations. Delivered nationwide
+              telecom civil works for PLDT and Globe, handling site design and
+              subcontractor management. Currently leads OPPO retail
+              construction and operations nationwide, ensuring projects are
+              delivered on schedule, within budget, and to brand standards.
             </p>
             <div className="contact-details">
               <a href="mailto:rhostie.labi.labi@gmail.com">
@@ -297,12 +364,42 @@ function SkillsExperiencePage() {
           </div>
           <div className="career-list">
             {experiences.map((experience) => (
-              <article className="career-row" key={experience.role}>
+              <article
+                className={`career-row${experience.photos ? " career-row-featured" : ""}`}
+                key={experience.role}
+              >
                 <span className="career-period">{experience.period}</span>
                 <div className="career-detail">
-                  <h3>{experience.role}</h3>
-                  <p className="career-company">{experience.company}</p>
-                  <p className="career-description">{experience.description}</p>
+                  <div className="career-summary">
+                    <h3>{experience.role}</h3>
+                    <p className="career-company">{experience.company}</p>
+                    <p className="career-description">
+                      {experience.description}
+                    </p>
+                  </div>
+                  {experience.photos && (
+                    <div
+                      aria-label="Selected OPPO retail construction and fit-out projects"
+                      className="experience-gallery"
+                    >
+                      {experience.photos.map((photo, index) => (
+                        <a
+                          aria-label={`Open OPPO project photo ${index + 1}`}
+                          className="experience-photo"
+                          href={photo}
+                          key={photo}
+                          rel="noreferrer"
+                          target="_blank"
+                        >
+                          <img
+                            alt={`OPPO retail construction project ${index + 1}`}
+                            loading="lazy"
+                            src={photo}
+                          />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
@@ -310,6 +407,74 @@ function SkillsExperiencePage() {
         </section>
       </main>
     </>
+  );
+}
+
+function EmployeeAwardCarousel() {
+  const [activePhoto, setActivePhoto] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActivePhoto((current) => (current + 1) % employeePhotos.length);
+    }, 2000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  function showPhoto(offset) {
+    setActivePhoto(
+      (current) =>
+        (current + offset + employeePhotos.length) % employeePhotos.length,
+    );
+  }
+
+  return (
+    <div
+      aria-label="Best Employee of the Year photo slideshow"
+      className="award-carousel"
+      role="group"
+    >
+      <a
+        aria-label={`Open photo ${activePhoto + 1}: ${employeePhotos[activePhoto].alt}`}
+        className="award-image-frame award-carousel-image"
+        href={employeePhotos[activePhoto].src}
+        rel="noreferrer"
+        target="_blank"
+      >
+        <img
+          alt={employeePhotos[activePhoto].alt}
+          src={employeePhotos[activePhoto].src}
+        />
+      </a>
+      <div className="carousel-controls">
+        <button
+          aria-label="Previous award photo"
+          onClick={() => showPhoto(-1)}
+          type="button"
+        >
+          <ArrowIcon />
+        </button>
+        <div aria-label="Choose award photo" className="carousel-dots">
+          {employeePhotos.map((photo, index) => (
+            <button
+              aria-current={index === activePhoto ? "true" : undefined}
+              aria-label={`Show award photo ${index + 1}`}
+              className={index === activePhoto ? "active" : ""}
+              key={photo.src}
+              onClick={() => setActivePhoto(index)}
+              type="button"
+            />
+          ))}
+        </div>
+        <button
+          aria-label="Next award photo"
+          onClick={() => showPhoto(1)}
+          type="button"
+        >
+          <ArrowIcon />
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -329,65 +494,139 @@ function AchievementsPage() {
         <section aria-labelledby="award-title" className="award-feature">
           <div className="award-story">
             <SectionLabel>RECOGNITION</SectionLabel>
-            <p className="award-organization">OPPO / BEST EMPLOYEE OF THE YEAR</p>
-            <h2 id="award-title">Recognized for the work behind the work.</h2>
+            <p className="award-organization">OPPO</p>
+            <h2 id="award-title">Best Employee of the Year</h2>
             <p className="award-description">
-              Named OPPO Best Employee of the Year 2024. The recognition was
-              presented at Okada Manila on January 17, 2025.
+              A recognition of dedication, teamwork, and the work behind
+              nationwide retail projects.
+            </p>
+            <a
+              className="text-link award-post-link"
+              href="https://www.facebook.com/100001281674070/posts/9471511169568178/"
+              rel="noreferrer"
+              target="_blank"
+            >
+              View the Facebook post
+              <ArrowIcon />
+            </a>
+          </div>
+          <EmployeeAwardCarousel />
+        </section>
+        <section
+          aria-labelledby="sunlife-awards-title"
+          className="sunlife-awards"
+        >
+          <div className="subsection-title thesis-heading">
+            <span>SUN LIFE RECOGNITION</span>
+            <h2 id="sunlife-awards-title">Financial Advisor achievements</h2>
+          </div>
+          <div className="sunlife-award-grid">
+            {sunLifeAchievements.map((achievement) => (
+              <a
+                className="sunlife-award-card"
+                href={achievement.href}
+                key={achievement.title}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <img alt={achievement.alt} src={achievement.photo} />
+                <div>
+                  <h3>{achievement.title}</h3>
+                  <p>{achievement.description}</p>
+                  <span>
+                    View Facebook post
+                    <ArrowIcon />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+        <section aria-labelledby="thesis-title" className="thesis-feature">
+          <div className="subsection-title thesis-heading">
+            <span>ACADEMIC ACHIEVEMENT</span>
+            <h2 id="thesis-title">
+              Best in Thesis: Design of an Elevated Urban Farm
+            </h2>
+          </div>
+          <div
+            aria-label="Best in Thesis award photographs"
+            className="thesis-gallery"
+          >
+            {thesisPhotos.map((photo) => (
+              <a
+                aria-label={`Open photo: ${photo.alt}`}
+                className="award-image-frame"
+                href={photo.src}
+                key={photo.src}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <img alt={photo.alt} loading="lazy" src={photo.src} />
+              </a>
+            ))}
+          </div>
+          <div className="thesis-links">
+            {thesisPosts.map((post, index) => (
+              <a href={post} key={post} rel="noreferrer" target="_blank">
+                Facebook post {index + 1}
+                <ArrowIcon />
+              </a>
+            ))}
+          </div>
+        </section>
+        <section
+          aria-labelledby="thesis-project-title"
+          className="thesis-project-preview"
+        >
+          <div className="subsection-title thesis-heading">
+            <span>THESIS PROJECT REVIEW</span>
+            <h2 id="thesis-project-title">Project Preview</h2>
+          </div>
+          <div className="thesis-video">
+            <video
+              aria-label="Thesis project preview video"
+              autoPlay
+              controls
+              muted
+              playsInline
+              poster="/thesis-project-4.png"
+              preload="auto"
+            >
+              <source src="/thesis-project-review.mp4" type="video/mp4" />
+              Your browser does not support HTML video.
+            </video>
+          </div>
+          <div
+            aria-label="Elevated urban farm thesis project model photographs"
+            className="thesis-project-gallery"
+          >
+            {thesisProjectPhotos.map((photo) => (
+              <a
+                aria-label={`Open photo: ${photo.alt}`}
+                className="award-image-frame"
+                href={photo.src}
+                key={photo.src}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <img alt={photo.alt} loading="lazy" src={photo.src} />
+              </a>
+            ))}
+          </div>
+        </section>
+        <section className="credential-banner">
+          <SectionLabel>LICENSE & TRAINING</SectionLabel>
+          <div className="credential-list">
+            <p>
+              Licensed Civil Engineer
+              <span>Philippines · 2019</span>
+            </p>
+            <p>
+              Construction Occupational Safety and Health
+              <span>COSH · 2020</span>
             </p>
           </div>
-          <a
-            aria-label="Open the Best Employee of the Year 2024 award photo"
-            className="award-image-frame award-plaque-frame"
-            href="/achievement-award.png"
-            rel="noreferrer"
-            target="_blank"
-          >
-            <img
-              alt="OPPO Best Employee of the Year 2024 award presented to Ma. Rhostie-Anne D. Labi-labi"
-              className="award-plaque"
-              src="/achievement-award.png"
-            />
-          </a>
-        </section>
-        <div aria-label="Award ceremony photographs" className="award-gallery">
-          <figure>
-            <a
-              aria-label="Open the OPPO award presentation photo"
-              className="award-image-frame"
-              href="/achievement-stage.png"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="Ma. Rhostie-Anne receiving her OPPO employee award with colleagues"
-                src="/achievement-stage.png"
-              />
-            </a>
-            <figcaption>Recognition event / 2025</figcaption>
-          </figure>
-          <figure>
-            <a
-              aria-label="Open the Best Employee of the Year event photo"
-              className="award-image-frame"
-              href="/achievement-team.png"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="Award presentation at the OPPO Best Employee of the Year event"
-                src="/achievement-team.png"
-              />
-            </a>
-            <figcaption>Best Employee of the Year / 2024</figcaption>
-          </figure>
-        </div>
-        <section className="credential-banner">
-          <SectionLabel>PROFESSIONAL CREDENTIAL</SectionLabel>
-          <p>
-            Licensed Civil Engineer
-            <span>Philippines · 2019</span>
-          </p>
         </section>
       </main>
     </>
