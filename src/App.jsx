@@ -8,19 +8,44 @@ const experiences = [
     description:
       "Handled 100+ nationwide OPPO construction and fit-out projects, including 30+ retail store concepts, standard retail outlets, exhibition spaces, and kiosks.",
     photos: [
-      "/oppo-project-1.png",
-      "/oppo-project-2.png",
-      "/oppo-project-3.png",
-      "/oppo-project-4.png",
-      "/oppo-project-5.png",
+      { src: "/oppo-project-1.png", alt: "OPPO retail construction project 1" },
+      { src: "/oppo-project-2.png", alt: "OPPO retail construction project 2" },
+      { src: "/oppo-project-3.png", alt: "OPPO retail construction project 3" },
+      { src: "/oppo-project-4.png", alt: "OPPO retail construction project 4" },
+      { src: "/oppo-project-5.png", alt: "OPPO retail construction project 5" },
     ],
+    galleryLabel: "Selected OPPO retail construction and fit-out projects",
   },
   {
     period: "AUG 11, 2021 — PRESENT",
-    role: "Financial Advisor",
+    role: "Insurance Agent",
     company: "Sun Life of Canada (Philippines), Inc.",
     description:
-      "As a Part-Time Financial Advisor at Sun Life Philippines, I provide personalized financial planning solutions focused on life insurance, health protection, and wealth accumulation. Despite balancing this role with a full-time career, I have consistently achieved strong sales performance and earned multiple recognitions, including Multi-Medallion and Gold Medallion Awards. I have built and managed a portfolio of 150+ clients while developing long-term relationships and helping individuals and families secure their financial future.",
+      "As a part-time Insurance Agent at Sun Life Philippines, I provide personalized financial planning solutions focused on life insurance, health protection, and wealth accumulation. Despite balancing this role with a full-time career, I have consistently achieved strong sales performance and earned multiple recognitions, including Multi-Medallion and Gold Medallion Awards. I have built and managed a portfolio of 150+ clients while developing long-term relationships and helping individuals and families secure their financial future.",
+    photos: [
+      {
+        src: "/sunlife-experience-1.jpg",
+        alt: "Sun Life insurance company recognition and agent award photo",
+      },
+      {
+        src: "/sunlife-experience-2.jpg",
+        alt: "Insurance agent holding a Sun Life folder at an event",
+      },
+      {
+        src: "/sunlife-experience-3.jpg",
+        alt: "Sun Life team celebrating together at a company milestone",
+      },
+      {
+        src: "/sunlife-experience-4.jpg",
+        alt: "Sun Life team members on stage during an event",
+      },
+      {
+        src: "/sunlife-experience-5.jpg",
+        alt: "Sun Life team members at a recognition event",
+      },
+    ],
+    galleryLabel: "Sun Life insurance career, team, and recognition photos",
+    galleryClass: "experience-gallery-sunlife",
   },
   {
     period: "2020 — 2023",
@@ -110,7 +135,7 @@ const thesisProjectPhotos = [
 const sunLifeAchievements = [
   {
     title: "Top 1 Rookie",
-    description: "2021 · Bathala Sales Team",
+    description: "Ranked #1 across the entire sales team · 2021",
     photo: "/sunlife-top-rookie.png",
     alt: "Sun Life 2021 Top Rookies recognition featuring Ma. Rhostie-Anne Labi-labi",
     href: "https://www.facebook.com/photo.php?fbid=10208972282380610&set=a.2547912873460&type=3",
@@ -189,14 +214,15 @@ function HomePage() {
             </h1>
             <div className="hero-bottom">
               <p className="hero-intro">
-                Licensed Civil Engineer with 6 years of experience in design,
-                construction, and retail operations.
+                Licensed Civil Engineer with 6 years of experience in
+                construction management, project coordination, design
+                development and retail operations
               </p>
-              <a className="hero-cta" href="/achievements.html">
+              <a className="hero-cta" href="/skills-experience.html">
                 View My Work
               </a>
               <p className="hero-specialties">
-                Nationwide projects · Retail leadership · Recognition
+                Project management · Retail construction · Design
               </p>
             </div>
           </div>
@@ -279,12 +305,11 @@ function PersonalPage() {
             <p className="personal-name">MA. RHOSTIE-ANNE LABI-LABI</p>
             <h2>Licensed Civil Engineer</h2>
             <p className="personal-summary">
-              Licensed Civil Engineer with 6 years of experience in design,
-              construction, and retail operations. Delivered nationwide
-              telecom civil works for PLDT and Globe, handling site design and
-              subcontractor management. Currently leads OPPO retail
-              construction and operations nationwide, ensuring projects are
-              delivered on schedule, within budget, and to brand standards.
+              Licensed Civil Engineer with 6 years of experience in
+              construction management, project coordination, design
+              development and retail operations, delivering projects from
+              planning to execution with a strong focus on cost efficiency,
+              quality and timely completion.
             </p>
             <div className="contact-details">
               <a href="mailto:rhostie.labi.labi@gmail.com">
@@ -328,6 +353,29 @@ function PersonalPage() {
         </div>
       </main>
     </>
+  );
+}
+
+function ExperienceGallery({ photos, galleryLabel, galleryClass }) {
+  return (
+    <div
+      aria-label={galleryLabel}
+      className={`experience-gallery${galleryClass ? ` ${galleryClass}` : ""}`}
+      role="group"
+    >
+      {photos.map((photo) => (
+        <a
+          aria-label={`Open full-size photo: ${photo.alt}`}
+          className="experience-photo"
+          href={photo.src}
+          key={photo.src}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <img alt={photo.alt} loading="lazy" src={photo.src} />
+        </a>
+      ))}
+    </div>
   );
 }
 
@@ -378,27 +426,11 @@ function SkillsExperiencePage() {
                     </p>
                   </div>
                   {experience.photos && (
-                    <div
-                      aria-label="Selected OPPO retail construction and fit-out projects"
-                      className="experience-gallery"
-                    >
-                      {experience.photos.map((photo, index) => (
-                        <a
-                          aria-label={`Open OPPO project photo ${index + 1}`}
-                          className="experience-photo"
-                          href={photo}
-                          key={photo}
-                          rel="noreferrer"
-                          target="_blank"
-                        >
-                          <img
-                            alt={`OPPO retail construction project ${index + 1}`}
-                            loading="lazy"
-                            src={photo}
-                          />
-                        </a>
-                      ))}
-                    </div>
+                    <ExperienceGallery
+                      galleryClass={experience.galleryClass}
+                      galleryLabel={experience.galleryLabel}
+                      photos={experience.photos}
+                    />
                   )}
                 </div>
               </article>
@@ -518,7 +550,7 @@ function AchievementsPage() {
         >
           <div className="subsection-title thesis-heading">
             <span>SUN LIFE RECOGNITION</span>
-            <h2 id="sunlife-awards-title">Financial Advisor achievements</h2>
+            <h2 id="sunlife-awards-title">Insurance Agent achievements</h2>
           </div>
           <div className="sunlife-award-grid">
             {sunLifeAchievements.map((achievement) => (
@@ -634,6 +666,35 @@ function AchievementsPage() {
 }
 
 function App() {
+  useEffect(() => {
+    const revealTargets = document.querySelectorAll(
+      ".home-explore, .home-card, .subpage > .page-heading, .subpage > section, .subpage > .personal-records, .career-row",
+    );
+
+    if (!("IntersectionObserver" in window)) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
+    );
+
+    revealTargets.forEach((target) => {
+      target.classList.add("scroll-reveal");
+      observer.observe(target);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   const currentPath = window.location.pathname;
 
   if (currentPath.endsWith("/personal.html")) {
